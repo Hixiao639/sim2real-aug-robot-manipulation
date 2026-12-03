@@ -1,0 +1,67 @@
+{
+  "schema_version": "0.1",
+  "control_hz": 60,
+  "observation": {
+    "rgb": {"dtype": "uint8", "shape": [720, 1280, 3]},
+    "depth": {"dtype": "float32", "shape": [720, 1280, 1], "unit": "m"},
+    "joint_position": {"dtype": "float32", "shape": [8], "unit": "rad_or_m"},
+    "end_effector_pose": {"dtype": "float32", "shape": [7], "unit": "m_and_quaternion_wxyz"},
+    "object_pose": {"dtype": "float32", "shape": [7], "unit": "m_and_quaternion_wxyz"}
+  },
+  "action": {
+    "joint_position_target": {"dtype": "float32", "shape": [8], "unit": "rad_or_m"}
+  },
+  "tasks": {
+    "light_load_billet": {
+      "scene": "light",
+      "robot": "piper_x",
+      "object": "billet_60x60x40_mm_0.5_kg",
+      "initial_pose_m": [0.30, -0.20, 0.920],
+      "target_pose_m": [0.27, 0.035, 0.920],
+      "steps": ["approach", "grasp", "lift", "transfer", "place", "release", "retreat"],
+      "success": {"xy_mm": 2, "angle_deg": 2, "lift_mm": 80, "hold_s": 5, "slip_mm": 2},
+      "max_steps": 1800
+    },
+    "light_unload_product": {
+      "scene": "light",
+      "robot": "piper_x",
+      "object": "product_60x60x40_mm_0.5_kg",
+      "initial_pose_m": [0.58, 0.18, 0.920],
+      "target_pose_m": [0.73, 0.18, 0.950],
+      "steps": ["approach", "grasp", "lift", "transfer", "place", "release", "retreat"],
+      "success": {"xy_mm": 5, "angle_deg": 5, "lift_mm": 80, "hold_s": 5, "slip_mm": 2},
+      "max_steps": 1800
+    },
+    "light_bottle_pick_place": {
+      "scene": "light",
+      "robot": "piper_x",
+      "object": "glass_bottle_d40_h120_mm_0.2_kg",
+      "initial_pose_m": [0.67, -0.20, 0.960],
+      "target_pose_m": [0.72, -0.02, 0.960],
+      "steps": ["approach", "grasp", "lift", "transfer", "place", "release", "retreat"],
+      "success": {"xy_mm": 5, "angle_deg": 3, "lift_mm": 80, "hold_s": 5, "slip_mm": 2},
+      "max_steps": 1800
+    },
+    "heavy_scaled_store": {
+      "scene": "heavy_scaled",
+      "robot": "piper_x",
+      "object": "box_60x200x150_mm_0.8_kg_clamp_x",
+      "initial_pose_m": [0.32, -0.18, 0.875],
+      "target_pose_m": [0.32, 0.12, 0.875],
+      "steps": ["approach", "grasp", "lift", "transfer", "place", "release", "retreat"],
+      "success": {"xy_mm": 10, "angle_deg": 5, "lift_mm": 80, "hold_s": 5, "slip_mm": 3},
+      "max_steps": 1800
+    },
+    "heavy_reference_store": {
+      "scene": "heavy_reference",
+      "robot": null,
+      "object": "box_500x400x300_mm_10_kg",
+      "initial_pose_m": [2.0, -0.55, 0.15],
+      "target_pose_m": [2.0, 0.05, 0.95],
+      "steps": ["scene_settle", "support_contact", "observation_record"],
+      "success": {"settled_speed_mps": 0.01, "support_contact_required": true},
+      "max_steps": 600,
+      "claim": "original_scale_scene_reference_only_not_piper_operation"
+    }
+  }
+}

@@ -1,0 +1,341 @@
+{
+  "schema": "n03_cube40_candidate_v1",
+  "frozen": true,
+  "task": "cube40",
+  "mode": "dynamic_contact",
+  "object_size_m": [
+    0.04,
+    0.04,
+    0.04
+  ],
+  "base_m": [
+    0,
+    0,
+    0
+  ],
+  "raw_m": [
+    0.3,
+    0,
+    0.02
+  ],
+  "goal_m": [
+    0.1,
+    0.3,
+    0.02
+  ],
+  "open_per_finger_m": 0.034,
+  "closed_per_finger_m": 0.019,
+  "physics_dt_s": 0.008333333333333333,
+  "mass_kg": 0.064,
+  "static_friction": 1.2,
+  "dynamic_friction": 1.0,
+  "restitution": 0.0,
+  "friction_combine_mode": "max",
+  "max_force_per_finger_N": 25,
+  "finger_stiffness": 25000,
+  "finger_damping": 120,
+  "lift_command_m": 0.1,
+  "retreat_command_m": 0.12,
+  "thresholds": {
+    "lift_mm": 80.0,
+    "hold_s": 5.0,
+    "slip_mm": 2.0,
+    "opening_tolerance_mm": 2.0,
+    "xy_mm": 2.0,
+    "angle_deg": 2.0,
+    "retreat_mm": 100.0,
+    "object_shift_mm": 1.0,
+    "contact_min_N": 0.1,
+    "cycle_s": 30.0
+  },
+  "provenance": {
+    "object_size_m": {
+      "value": [
+        0.04,
+        0.04,
+        0.04
+      ],
+      "source": "isaac_pick_place.py:380-420 (source_snapshot.json); geometry/control target only, not physical validation",
+      "status": "sourced"
+    },
+    "base_m": {
+      "value": [
+        0,
+        0,
+        0
+      ],
+      "source": "isaac_pick_place.py:380-420 (source_snapshot.json); geometry/control target only, not physical validation",
+      "status": "sourced"
+    },
+    "raw_m": {
+      "value": [
+        0.3,
+        0,
+        0.02
+      ],
+      "source": "isaac_pick_place.py:380-420 (source_snapshot.json); geometry/control target only, not physical validation",
+      "status": "sourced"
+    },
+    "goal_m": {
+      "value": [
+        0.1,
+        0.3,
+        0.02
+      ],
+      "source": "isaac_pick_place.py:380-420 (source_snapshot.json); geometry/control target only, not physical validation",
+      "status": "sourced"
+    },
+    "open_per_finger_m": {
+      "value": 0.034,
+      "source": "isaac_pick_place.py:380-420 (source_snapshot.json); geometry/control target only, not physical validation",
+      "status": "sourced"
+    },
+    "closed_per_finger_m": {
+      "value": 0.019,
+      "source": "Derived AFTER A failure from actual close finger poses + authored convex-hull object Y/Z slab envelope: gap40.588889406451185mm; symmetric 0.5mm extra closure predicts39.588889406451185mm",
+      "status": "approved_A2_pure_simulation_not_real_calibration",
+      "limitation": "geometric prediction only, not cooked contact patch or dynamic force guarantee"
+    },
+    "physics_dt_s": {
+      "value": 0.008333333333333333,
+      "source": "loading_acceptance.py:18; candidate numerical timestep, runtime validation pending",
+      "status": "candidate"
+    },
+    "mass_kg": {
+      "value": 0.064,
+      "source": "explicit hypothetical homogeneous cube density 1000 kg/m3 * (0.04m)^3; not measured material",
+      "status": "simulation_assumption_pending_approval"
+    },
+    "static_friction": {
+      "value": 1.2,
+      "source": "loading_acceptance.py original lines195-219; historical L1 numerical input, reused only as declared uncalibrated simulation assumption",
+      "status": "simulation_assumption_pending_approval"
+    },
+    "dynamic_friction": {
+      "value": 1.0,
+      "source": "loading_acceptance.py original lines195-219; historical L1 numerical input, reused only as declared uncalibrated simulation assumption",
+      "status": "simulation_assumption_pending_approval"
+    },
+    "restitution": {
+      "value": 0.0,
+      "source": "loading_acceptance.py original lines195-219; historical L1 numerical input, reused only as declared uncalibrated simulation assumption",
+      "status": "simulation_assumption_pending_approval"
+    },
+    "friction_combine_mode": {
+      "value": "max",
+      "source": "loading_acceptance.py original lines195-219; historical L1 numerical input, reused only as declared uncalibrated simulation assumption",
+      "status": "simulation_assumption_pending_approval"
+    },
+    "max_force_per_finger_N": {
+      "value": 25,
+      "source": "loading_acceptance.py original lines195-219; historical L1 numerical input, reused only as declared uncalibrated simulation assumption",
+      "status": "simulation_assumption_pending_approval"
+    },
+    "finger_stiffness": {
+      "value": 25000,
+      "source": "loading_acceptance.py original lines195-219; historical L1 numerical input, reused only as declared uncalibrated simulation assumption",
+      "status": "simulation_assumption_pending_approval"
+    },
+    "finger_damping": {
+      "value": 120,
+      "source": "loading_acceptance.py original lines195-219; historical L1 numerical input, reused only as declared uncalibrated simulation assumption",
+      "status": "simulation_assumption_pending_approval"
+    },
+    "thresholds": {
+      "lift_mm": {
+        "value": 80.0,
+        "source": "docs08 v0.1 action/task acceptance, proposed adoption for 40mm sim-only profile",
+        "status": "pending_package_approval"
+      },
+      "hold_s": {
+        "value": 5.0,
+        "source": "docs08 v0.1 action/task acceptance, proposed adoption for 40mm sim-only profile",
+        "status": "pending_package_approval"
+      },
+      "slip_mm": {
+        "value": 2.0,
+        "source": "docs08 v0.1 action/task acceptance, proposed adoption for 40mm sim-only profile",
+        "status": "pending_package_approval"
+      },
+      "opening_tolerance_mm": {
+        "value": 2.0,
+        "source": "docs08 v0.1 action/task acceptance, proposed adoption for 40mm sim-only profile",
+        "status": "pending_package_approval"
+      },
+      "xy_mm": {
+        "value": 2.0,
+        "source": "docs08 v0.1 action/task acceptance, proposed adoption for 40mm sim-only profile",
+        "status": "pending_package_approval"
+      },
+      "angle_deg": {
+        "value": 2.0,
+        "source": "docs08 v0.1 action/task acceptance, proposed adoption for 40mm sim-only profile",
+        "status": "pending_package_approval"
+      },
+      "retreat_mm": {
+        "value": 100.0,
+        "source": "docs08 v0.1 action/task acceptance, proposed adoption for 40mm sim-only profile",
+        "status": "pending_package_approval"
+      },
+      "object_shift_mm": {
+        "value": 1.0,
+        "source": "docs08 v0.1 action/task acceptance, proposed adoption for 40mm sim-only profile",
+        "status": "pending_package_approval"
+      },
+      "contact_min_N": {
+        "value": 0.1,
+        "source": "proposed .1N numeric noise cutoff, not noise-calibrated; preserve all raw forces",
+        "status": "pending_package_approval"
+      },
+      "cycle_s": {
+        "value": 30.0,
+        "source": "docs08 v0.1 action/task acceptance, proposed adoption for 40mm sim-only profile",
+        "status": "pending_package_approval"
+      }
+    },
+    "engineering_defaults": {
+      "value": {
+        "table_center_m": [
+          0,
+          0,
+          -0.025
+        ],
+        "table_dimensions_m": [
+          2,
+          2,
+          0.05
+        ],
+        "gravity_m_s2": 9.81,
+        "approach_m": 0.1,
+        "align_m": 0.01,
+        "place_clearance_m": 0.0005,
+        "phases_steps_without_hold": [
+          180,
+          120,
+          120,
+          150,
+          150,
+          100,
+          80,
+          90,
+          140,
+          120
+        ]
+      },
+      "source": "table explicitly proposed support enclosing original work area; gravity build_loading_cell.py:54; approach isaac_pick_place.py:616; align/place/timing loading_acceptance.py:31-32,247,262",
+      "status": "engineering_candidates_not_runtime_validated"
+    },
+    "lift_command_m": {
+      "value": 0.1,
+      "source": "docs08 lift gate .08m plus pre-registered .02m controller motion allowance; original pregrasp already .1m",
+      "status": "engineering_assumption_pending_approval"
+    },
+    "retreat_command_m": {
+      "value": 0.12,
+      "source": "docs08 retreat gate .10m plus pre-registered .02m motion allowance; not relaxed gate",
+      "status": "engineering_assumption_pending_approval"
+    }
+  },
+  "choices": {
+    "mass_kg": [
+      {
+        "option": "实测目标方块质量",
+        "impact": "推荐；锁定对象材料/尺寸/测量记录后填写"
+      },
+      {
+        "option": "明确标为纯仿真假设的密度",
+        "impact": "需阶段批准；质量=density*0.04^3。假设1000kg/m3得0.064kg，假设2700得0.1728kg；不是材料实测，不得用于真机主张"
+      }
+    ],
+    "motion_thresholds": [
+      {
+        "option": "docs/08完整80mm/5s/2mm协议",
+        "impact": "先验证当前桌面位置全姿态IK；不可达就保持阻塞，改姿态/场景须明确记录"
+      },
+      {
+        "option": "原40mm运动范围的单独物理诊断协议",
+        "impact": "仅诊断，不能关闭docs/08任务级或以30mm运动学门槛替代N03冻结验收"
+      }
+    ],
+    "friction": [
+      {
+        "option": "实测指垫/方块材料",
+        "impact": "推荐；记录静/动摩擦、恢复系数及组合规则"
+      },
+      {
+        "option": "显式仿真假设",
+        "impact": "L1的1.2/1.0/max未经40mm验证；若使用须预注册，不能看到失败后提高摩擦"
+      }
+    ],
+    "contact": [
+      {
+        "option": "冻结噪声标定阈值与持续窗口",
+        "impact": "推荐；双指全部lift/hold/transfer逐步检测"
+      },
+      {
+        "option": "仅>0的历史检查",
+        "impact": "只作历史诊断，数值噪声不可靠，不自动承认为40mm物理门槛"
+      }
+    ]
+  },
+  "proposal_id": "cube40_sim_only_A2_closed0190_candidate",
+  "approval_status": "APPROVED_PURE_SIMULATION_A2",
+  "claim_boundary": {
+    "may_support": [
+      "40mm cube single simulation physical contact measurement gates after actual runtime and independent readback"
+    ],
+    "cannot_close": [
+      "real material/force calibration",
+      "continuous ten trials",
+      "collision/torque audit",
+      "real robot generalization",
+      "complete/training-ready episode"
+    ],
+    "no_posthoc_tuning": "freeze proposal hash before first run; any change creates a new version with reason and retains all failures"
+  },
+  "approval": {
+    "threadId": "01a2374c-9012-7bc3-8988-7f21d00e75b2",
+    "humanMessageId": "01a239d4-68a4-7d03-95de-0651db7da90a",
+    "candidate_sha256": "849620e4040df61068beeade8749120dbf8c55672369c187fa19f981056890e5"
+  },
+  "parent_approved_config_sha256": "1dc012739cecf70a297a8ca4ed6a7c9547adecaa63f1519f97e322d5bacee44e",
+  "candidate_scope": {
+    "only_numeric_change": "closed_per_finger_m .0195 -> .0190",
+    "same": [
+      "object initial pose",
+      "nominal grasp pose/orientation",
+      "40mm geometry",
+      "mass",
+      "friction",
+      "drive force/stiffness/damping",
+      "all thresholds",
+      "shared lock/admission/monitor",
+      "normal/miss intervention"
+    ],
+    "run_if_approved": "one normal/miss pair;1200s total wall,30s engine; stop on actual failure; no iterative tuning",
+    "reporting": "New hypothesis A2; retain original A as failed; do not merge A2 results into frozen-A success"
+  },
+  "geometry_model": {
+    "id": "symmetric_box_17x30x4mm_v1",
+    "pure_simulation_proxy": true,
+    "original_CAD_validated": false,
+    "dimensions_m": [
+      0.017,
+      0.03,
+      0.004
+    ],
+    "centers_local_m": {
+      "Link7": [
+        0,
+        0.00477,
+        -0.002
+      ],
+      "Link8": [
+        0,
+        -0.00477,
+        -0.002
+      ]
+    },
+    "approval": "coordination/decisions/20261203-R01-completion/decision.json"
+  }
+}

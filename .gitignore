@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.venv/
+logs
+experiments
+*.mp4
+.DS_Store
+
+# 生成的仿真场景（由 build() 运行时重建）
+sim/assets/piper_x/urdf/_base.xml
+sim/assets/piper_x/urdf/_scene.xml
+sim/assets/piper_x/urdf/_scene.urdf
+
+# MuJoCo 归档：OBJ 网格体积大且已改用 Isaac Sim，不再跟踪
+archive/mujoco/assets/**
+
+# Isaac Sim 导入生成的 USD 缓存（用 --reimport 重建）
+sim_isaac/usd/
+
+# NVIDIA Streamer 会话跟踪文件
+NvStreamer-*.etli
