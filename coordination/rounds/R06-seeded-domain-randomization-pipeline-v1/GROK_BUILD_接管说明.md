@@ -224,3 +224,11 @@ R01–R09 整项状态以 coordination/rounds/R08-R09-evidence-grounded-delivera
 - [ ] 正式成功率、企业 N/S/model、原生 scene draw、合格 episode 等未证值仍为 null/0 的正确字段，不混用。
 - [ ] 公开 GitHub 同步的文件白名单、未上传原始资料清单、私钥/凭据检查及远端 HEAD 验证完成。
 - [ ] 新 GPU/训练/真机/外部联系仍有独立人类授权门，不因交接或 GitHub 同步自动放行。
+
+## 15. 本次公开同步与 R06 增量核查
+
+本说明及 `coordination/github_sync/` 中六个同步说明/脚本/钩子文件，已写入用户指定公开仓库 `main`，提交为 [`7e1d5f9fafa0b728bfbeae43a635a682b0dfa5b0`](https://github.com/Hixiao639/sim2real-aug-robot-manipulation/commit/7e1d5f9fafa0b728bfbeae43a635a682b0dfa5b0)，远端 HEAD 已独立读回一致。上传范围仅这七个可公开文本文件。原始试次镜像、私钥、企业资料、尚未核定分发权的资产及 3.9 GiB 本地归档未上传；本机目录不是 Git 工作树，不能把“本机 git status 干净”当作已完成条件。同步脚本在隔离 Git 仓库验证：七个安全文件通过，凭据样式 `.key` 文件被拒绝。Grok Build 必须在其实际 clone 中安装钩子并逐次执行同步命令；本机的测试不能代替新宿主的自动同步验收。
+
+01 随后形成 `materialized_v4/freeze_v1.json`，SHA256 `dc8c10f1f3d9df481674f19a27971aea05e8048cbaea6b8507da1e3e4b59e473`。总控逐项复核其中六个生成源码 pin 与现址原字节一致，并用其固定 `seed_corpus_0_99_frozen/`、报告 SHA `f460e495481409885527e964c146ba1d83e082563ba7b0e4960104ba3a87d317`、生成器 SHA `6761d6dac4c576b956aedd6837d292407cc0215a49b7df5f04d1cf4f64583861` 实跑 02 当前 PXR `audit_corpus.py`：exit 0，100 包、32 种有效因素、`generator_source_byte_verified=true`，输出 SHA `127629aa82350be36fc4b5c211ab7bf6d40d4fd35d1aa018957a0e299beb80b2`。这个结果仍是当前 02 CLI 的定点复核，不能自动替代 02/03 新版冻结和 04/05 最终独验；外部 PiPER-X USD 引用仍未在本机闭合。
+
+总控还以同一 v4 首包运行 02 当前 `challenge.py`，发现合成正控只重签 `draw_manifest.json`、没有同步双清单别名 `manifest.json`，因此脚本 exit 1，报 `aliases differ`。这是负例测试夹具的版本兼容缺口，已交 02 修订；不能把它写成 8 案最终通过。02/03/04/05 正在按同一 v4 冻结包继续收敛。接管前检查最新各阶段 acceptance、最终脚本 SHA 与 GitHub 提交；以最新验收取代本节过程回执，但保留此失败作为历史修订证据。
