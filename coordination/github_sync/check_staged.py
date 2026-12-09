@@ -18,6 +18,10 @@ MARKERS = (b"-----BEGIN " + b"OPENSSH PRIVATE KEY-----",
 TEXT_EXT = {".py", ".sh", ".md", ".json", ".jsonl", ".txt", ".yaml",
             ".yml", ".toml", ".ini", ".cfg", ".usda", ".csv", ".xml",
             ".urdf", ".patch"}
+BLOCKED_DATA_EXT = {".png", ".jpg", ".jpeg", ".npz", ".npy", ".usd",
+                    ".usdc", ".usdz", ".mp4", ".mov", ".tfrecord",
+                    ".parquet", ".zip", ".tar", ".gz", ".pdf", ".docx",
+                    ".pptx", ".xlsx", ".bin"}
 
 
 def git(*args: str) -> bytes:
@@ -42,6 +46,9 @@ def main() -> int:
         if any(part in FORBIDDEN_PARTS for part in path.parts):
             errors.append("raw/private archive path: " + name)
             continue
+        if path.suffix.lower() in BLOCKED_DATA_EXT:
+            errors.append("binary/data asset needs separate rights review: " + name)
+            continue
         try:
             data = git("show", ":" + name)
         except subprocess.CalledProcessError:
@@ -50,6 +57,8 @@ def main() -> int:
         total += len(data)
         if len(data) > MAX_FILE:
             errors.append("file exceeds 25 MiB: " + name)
+        if b"\0" in data:
+            errors.append("binary bytes in staged file: " + name)
         if path.suffix.lower() in TEXT_EXT:
             if any(marker in data for marker in MARKERS):
                 errors.append("possible credential content: " + name)
